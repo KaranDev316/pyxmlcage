@@ -477,10 +477,6 @@ class SerializerBehaviorTests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MappingDiagnosticsTests(unittest.TestCase):
     def test_missing_element_name_is_actionable(self):
         from pyxmlcage import XmlCageError
@@ -526,3 +522,7 @@ class MappingDiagnosticsTests(unittest.TestCase):
         self.assertEqual(serialize_safe_xml({"name": "p:root", "attributes": {
             "xmlns:p": "urn:example", "p:count": "1"}}),
             '<p:root xmlns:p="urn:example" p:count="1"/>')
+
+
+if __name__ == "__main__":
+    unittest.main()
