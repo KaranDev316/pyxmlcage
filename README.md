@@ -14,8 +14,7 @@ nesting reaches the configured depth cap instead of Python recursion. Only the
 five predefined XML entities and validated numeric character references are
 decoded. DTDs, custom entities, XInclude fetching, stylesheet execution, and
 external schema resolution are outside the trust boundary and are blocked as
-data or markup according to policy. The standard-library test suite contains
-exactly 804 tests.
+data or markup according to policy.
 
 ## Publication status
 
@@ -273,6 +272,14 @@ xml = serialize_safe_xml({
     "children": ["hello ", {"name": "b", "children": ["world"]}],
 })
 ```
+
+Mapping elements require `name`, `tag`, or `tagName`; attribute values must be
+strings (they are never coerced). For compatibility, a non-null `children`
+field takes precedence over `content` and `text`, even when `children` is an
+empty iterable. Otherwise a string `content` takes precedence over a string
+`text`. Extra fallback fields are ignored, not combined into mixed content;
+use the ordered `children` list to represent mixed text and elements. Invalid
+`children` still raises `XMLCAGE_INVALID_INPUT` rather than using a fallback.
 
 ## Deliberate non-goals
 
