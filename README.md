@@ -14,8 +14,7 @@ nesting reaches the configured depth cap instead of Python recursion. Only the
 five predefined XML entities and validated numeric character references are
 decoded. DTDs, custom entities, XInclude fetching, stylesheet execution, and
 external schema resolution are outside the trust boundary and are blocked as
-data or markup according to policy. The standard-library test suite contains
-exactly 804 tests.
+data or markup according to policy.
 
 ## Publication status
 
