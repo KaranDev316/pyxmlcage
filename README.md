@@ -106,9 +106,13 @@ except XmlCageError as error:
 - `serialize_safe_xml(node, options=None, **overrides)`: iteratively serialize
   an `XmlDocument`, `XmlElement`, or plain mapping-shaped node tree, then
   post-validate the generated XML with the same security policy.
-- `to_element_tree(document)`: construct a standard `xml.etree.ElementTree.Element`
+- `to_element_tree(document, include_comments=False)`: construct a standard `xml.etree.ElementTree.Element`
   directly from a validated `XmlDocument` or `XmlElement`. No unvetted bytes
-  are passed to Expat. Namespaces use ElementTree Clark notation.
+  are passed to Expat. Namespaces use ElementTree Clark notation. Comments and
+  processing instructions are left out, as in `ElementTree.fromstring`. With
+  `include_comments=True` they become nodes and `element.text` ends at the
+  first one. Compare names and ids only in a tree built with the default:
+  before Python 3.13 `itertext()` also returns the text of the comments.
 
 ### Reusable policy facade
 
