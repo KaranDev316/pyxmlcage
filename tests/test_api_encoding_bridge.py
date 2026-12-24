@@ -313,7 +313,7 @@ class ElementTreeBridgeTests(unittest.TestCase):
 
     def test_comments_and_processing_instructions_preserved(self):
         document = parse_safe_xml("<r>a<!--c--><?pi d?>z</r>", {"allow_processing_instructions": True})
-        root = to_element_tree(document)
+        root = to_element_tree(document, include_comments=True)
         self.assertEqual(len(root), 2)
         self.assertEqual(root[0].tag, ET.Comment)
         self.assertEqual(root[1].tag, ET.ProcessingInstruction)

@@ -123,7 +123,7 @@ def _append_text(frame: _Frame, value: str) -> None:
         frame.last_child.tail = (frame.last_child.tail or "") + value
 
 
-def to_element_tree(document: object) -> ET.Element:
+def to_element_tree(document: object, *, include_comments: bool = False) -> ET.Element:
     """Build an ``xml.etree.ElementTree.Element`` from a validated tree.
 
     No XML bytes or text are ever passed to Expat here. The bridge constructs
@@ -133,8 +133,11 @@ def to_element_tree(document: object) -> ET.Element:
     and attribute keys rather than as ordinary attributes.
 
     CDATA becomes ordinary character data because ElementTree does not retain
-    the lexical distinction. Comments and processing instructions are preserved
-    with ``ET.Comment`` and ``ET.ProcessingInstruction`` node factories.
+    the lexical distinction. Comments and processing instructions are left out
+    and the text around them is joined, as the ElementTree parser does. A comment
+    node would cut ``element.text`` short, so ``admin<!-- -->.example`` would
+    read as ``admin``. Pass ``include_comments=True`` to keep both as
+    ``ET.Comment`` and ``ET.ProcessingInstruction`` nodes.
     """
 
     if isinstance(document, XmlDocument):
@@ -179,6 +182,8 @@ def to_element_tree(document: object) -> ET.Element:
             _validate_export_string(child.value, "comment value")
             if "--" in child.value or child.value.endswith("-"):
                 _fail(ERROR["INVALID_INPUT"], "comment value must not contain a double hyphen or end with a hyphen")
+            if not include_comments:
+                continue
             child_target = ET.Comment(child.value)
             frame.target.append(child_target)
             frame.last_child = child_target
@@ -194,6 +199,8 @@ def to_element_tree(document: object) -> ET.Element:
             _validate_export_string(child.data, "processing instruction data")
             if "?>" in child.data:
                 _fail(ERROR["INVALID_INPUT"], "processing instruction data must not contain its terminator")
+            if not include_comments:
+                continue
             child_target = ET.ProcessingInstruction(child.target, child.data)
             frame.target.append(child_target)
             frame.last_child = child_target

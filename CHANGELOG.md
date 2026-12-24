@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Security: `to_element_tree` leaves out comments and processing instructions and joins the text around them, as `ElementTree.fromstring` does. Before, `<id>admin@a.example<!-- -->.evil.example</id>` gave the text `admin@a.example`. Pass `include_comments=True` for the old result.
+
 ## 1.1.1 - 2026-12-24
 
 - Corrected the README installation instructions for the published package.
