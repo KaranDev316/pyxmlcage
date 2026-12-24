@@ -57,8 +57,8 @@ class XmlCage:
         return serialize_with_base(self.options, value, overrides, **keyword_overrides)
 
     @staticmethod
-    def to_element_tree(document):
-        return to_element_tree(document)
+    def to_element_tree(document, *, include_comments: bool = False):
+        return to_element_tree(document, include_comments=include_comments)
 
 
 def create_xml_cage(default_options=None, **overrides) -> XmlCage:
