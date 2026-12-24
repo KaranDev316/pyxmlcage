@@ -82,6 +82,39 @@ class CliBehaviorTests(TempDirTestCase):
         self.assertIn(b"pyxmlcage audit: safe", result.stdout)
         self.assertIn(b"elements: 1", result.stdout)
 
+    def test_safe_audit_json_schema(self):
+        result = run_cli(["audit", "-", "--json"], input_bytes=b'<root id="a">hi</root>')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {
+            "safe": True,
+            "findings": [],
+            "stats": {
+                "bytes": 22, "elements": 1, "max_depth_observed": 1,
+                "attributes": 1, "text_characters": 2, "comments": 0,
+                "cdata_sections": 0, "processing_instructions": 0,
+                "entity_references": 0, "expanded_text_bytes": 0,
+            },
+        })
+
+    def test_mismatched_end_tag_audit_json_schema(self):
+        result = run_cli(["audit", "-", "--json"], input_bytes=b"<r>\n  </x>")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {
+            "safe": False,
+            "findings": [{
+                "code": "XMLCAGE_MALFORMED_XML",
+                "message": "end tag does not match the open element",
+                "position": 6, "line": 2, "column": 3,
+                "name": "x", "expected": "r", "xml_name": "x",
+            }],
+            "stats": {
+                "bytes": 10, "elements": 1, "max_depth_observed": 1,
+                "attributes": 0, "text_characters": 3, "comments": 0,
+                "cdata_sections": 0, "processing_instructions": 0,
+                "entity_references": 0, "expanded_text_bytes": 0,
+            },
+        })
+
     def test_safe_file_exit_zero_json(self):
         path = self.write_file("safe.xml", '<r a="1">ok</r>')
         result = run_cli(["audit", str(path), "--json"])
