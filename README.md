@@ -111,7 +111,8 @@ except XmlCageError as error:
   are passed to Expat. Namespaces use ElementTree Clark notation. Comments and
   processing instructions are left out, as in `ElementTree.fromstring`. With
   `include_comments=True` they become nodes and `element.text` ends at the
-  first one, so join `element.itertext()` before you compare a name or an id.
+  first one. Compare names and ids only in a tree built with the default:
+  before Python 3.13 `itertext()` also returns the text of the comments.
 
 ### Reusable policy facade
 

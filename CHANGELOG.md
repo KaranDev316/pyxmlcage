@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 - 2026-12-24
 
-- Security: `to_element_tree` leaves out comments and processing instructions and joins the text around them, as `ElementTree.fromstring` does. Before, `<id>admin@a.example<!-- -->.evil.example</id>` gave the text `admin@a.example`. Pass `include_comments=True` for the old result.
+- Security: `to_element_tree` leaves out comments and processing instructions and joins the text around them, as `ElementTree.fromstring` does. Before, `<id>admin@a.example<!-- -->.evil.example</id>` gave the text `admin@a.example`. Child positions and `len(element)` change for documents with comments. Pass `include_comments=True` for the old result, also in `XmlCage.to_element_tree`.
 
 ## 1.1.1 - 2026-12-24
 
