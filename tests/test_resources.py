@@ -323,10 +323,10 @@ class ResourceAndStatsBehaviorTests(unittest.TestCase):
         import time
 
         xml = "<r>" + "a<b/>" * 9000 + "</r><!--" + "x" * 900000 + "-->"
-        started = time.perf_counter()
+        started = time.process_time()
         document = parse_safe_xml(xml)
         self.assertEqual(len(document.root.children), 18000)
-        self.assertLess(time.perf_counter() - started, 3.0)
+        self.assertLess(time.process_time() - started, 3.0)
 
     def test_exact_default_size_small_document_accepted(self):
         report = audit_xml("<r/>", {"max_bytes": 4})

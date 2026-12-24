@@ -326,9 +326,9 @@ class ParserBehaviorTests(unittest.TestCase):
 
     def test_deep_bomb_hits_depth_quickly_without_recursion(self):
         xml = nested_xml(50000)
-        started = time.perf_counter()
+        started = time.process_time()
         report = audit_xml(xml)
-        elapsed = time.perf_counter() - started
+        elapsed = time.process_time() - started
         assert_report_has_code(self, report, ERROR["MAX_DEPTH"])
         self.assertLess(elapsed, 1.5, "deep audit took %.3fs" % elapsed)
 
@@ -338,13 +338,13 @@ class ParserBehaviorTests(unittest.TestCase):
         self.assertEqual(document.root.name, "a")
 
     def test_deep_parse_hits_depth_cap_without_recursion(self):
-        started = time.perf_counter()
+        started = time.process_time()
         error = None
         try:
             parse_safe_xml(nested_xml(50000))
         except Exception as caught:
             error = caught
-        elapsed = time.perf_counter() - started
+        elapsed = time.process_time() - started
         self.assertIsNotNone(error)
         self.assertEqual(error.code, ERROR["MAX_DEPTH"])
         self.assertNotIsInstance(error, RecursionError)

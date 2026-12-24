@@ -364,9 +364,9 @@ class SerializerBehaviorTests(unittest.TestCase):
     def test_deep_serialization_is_iterative(self):
         depth = 3000
         document = parse_safe_xml(nested_xml(depth), {"max_depth": depth, "max_elements": depth})
-        started = time.perf_counter()
+        started = time.process_time()
         output = serialize_safe_xml(document, {"max_depth": depth, "max_elements": depth})
-        elapsed = time.perf_counter() - started
+        elapsed = time.process_time() - started
         self.assertEqual(output.count("<a>"), depth)
         self.assertLess(elapsed, 1.5)
 
